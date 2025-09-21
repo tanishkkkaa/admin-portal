@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | <%= pageTitle %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/admin/dashboard" class="logo">Admin Portal</a>
+            <ul>
+                <% if (user) { %>
+                    <% const permissions = user.Role.Permissions.map(p => p.name); %>
+
+                    <% if (permissions.includes('users:read')) { %>
+                        <li><a href="/admin/users">Manage Users</a></li>
+                    <% } %>
+
+                     <% if (permissions.includes('roles:read')) { %>
+                        <li><a href="/admin/roles">Manage Roles</a></li>
+                    <% } %>
+
+                    <li><a href="/logout" class="logout-btn">Logout (<%= user.username %>)</a></li>
+                <% } %>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">    

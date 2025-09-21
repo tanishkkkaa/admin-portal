@@ -1,0 +1,50 @@
+<%- include('../layouts/header') %>
+
+<h2>Manage Roles & Permissions</h2>
+
+<div class="card">
+    <h3>Create New Role</h3>
+    <form action="/admin/roles" method="POST">
+        <div class="form-group">
+            <label for="name">Role Name</label>
+            <input type="text" name="name" required>
+        </div>
+        <button type="submit" class="btn">Create Role</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Existing Roles</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Role Name</th>
+                <th>Permissions</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% roles.forEach(role => { %>
+                <tr>
+                    <form action="/admin/roles/<%= role.id %>/permissions" method="POST">
+                        <td><%= role.name %></td>
+                        <td>
+                            <div class="permissions-grid">
+                                <% allPermissions.forEach(permission => { %>
+                                    <% const hasPermission = role.Permissions.some(p => p.id === permission.id) %>
+                                    <label class="permission-label">
+                                        <input type="checkbox" name="permissions" value="<%= permission.id %>" <%= hasPermission ? 'checked' : '' %>>
+                                        <%= permission.name %>
+                                    </label>
+                                <% }) %>
+                            </div>
+                        </td>
+                        <td>
+                            <button type="submit" class="btn btn-small">Update</button>
+                        </td>
+                    </form>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
